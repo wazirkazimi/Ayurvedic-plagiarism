@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "title": "Charaka Samhita",
+    "chapter": "Sutra Sthana",
+    "verse": "1.1",
+    "text": "Thus spake the venerable Atreya: Hereafter we shall expound the chapter entitled 'The Quest for Longevity' (Dirghanjivitiya)."
+  },
+  {
+    "id": 2,
+    "title": "Sushruta Samhita",
+    "chapter": "Sutra Sthana",
+    "verse": "1.1",
+    "text": "Now we shall discourse on the chapter entitled 'The Origin of the Science of Medicine' (Veda-utpatti)."
+  },
+  {
+    "id": 3,
+    "title": "Ashtanga Hridayam",
+    "chapter": "Sutra Sthana",
+    "verse": "1.1",
+    "text": "Salutations to that unique physician, who has destroyed, without any residue, all the diseases like lust etc."
+  },
+  {
+    "id": 4,
+    "title": "Ashtanga Sangraha",
+    "chapter": "Sutra Sthana",
+    "verse": "1.1",
+    "text": "Ayurveda, the science of life, is the most sacred of all sciences, as it confers longevity, health and happiness."
+  }
+]
