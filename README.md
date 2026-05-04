@@ -1,31 +1,35 @@
 # VedaCheck - Ayurvedic Plagiarism Detector
 
-VedaCheck is a specialized, web-based plagiarism detection tool tailored specifically for Ayurvedic research content. Unlike standard AI-detectors or generic plagiarism scanners, VedaCheck is engineered to strictly cross-reference academic articles, clinical trials, and classical Sanskrit translations to identify uncredited duplications within the Ayurvedic domain.
+VedaCheck is a highly specialized, web-based plagiarism detection tool tailored strictly for Ayurvedic research content. Unlike standard AI-detectors or generic plagiarism scanners, VedaCheck is engineered with a proprietary algorithm to cross-reference academic articles, clinical trials, and classical Sanskrit translations to identify uncredited duplications within the Ayurvedic domain.
 
 ## Links
 - **Live Demo:** [https://ayurvedic-plagiarism.vercel.app/](https://ayurvedic-plagiarism.vercel.app/)
 - **GitHub Repository:** [https://github.com/wazirkazimi/Ayurvedic-plagiarism](https://github.com/wazirkazimi/Ayurvedic-plagiarism)
 
-## Features
-- **Strict Domain Filtering**: Automatically searches the PubMed Central and DOAJ (Directory of Open Access Journals) databases, strictly filtering queries to ensure matches are within Ayurvedic and alternative medicine publications.
+## Core Features
+- **Quad-API Domain Filtering**: Automatically searches four distinct databases simultaneously:
+  1. **PubMed API** (Strictly filtered for Ayurveda)
+  2. **DOAJ** (Directory of Open Access Journals)
+  3. **NLM India** (Targeted queries for Indian Medical affiliations)
+  4. **JAIMS** (Journal of Ayurveda and Integrative Medicine)
 - **Classical Text Indexing**: Cross-references input against a pre-indexed local corpus of classical texts, including translations from the *Charaka Samhita* and *Sushruta Samhita*.
-- **Dynamic URL Extraction**: Users can paste a direct URL of an article. The backend simulates a browser environment, strips away ads/HTML using Mozilla's Readability engine, and extracts pure article text for scanning.
-- **Plagiarism Signal Explanations**: Instead of just outputting a simple similarity percentage, the engine computes string similarity and returns an explicit signal explaining *why* the text was flagged (e.g., verbatim duplication vs. heavy paraphrasing).
-- **Premium UI**: A responsive, single-page React interface featuring Framer Motion animations and a rich, dark-green academic aesthetic.
+- **Zero False-Positives Algorithm**: Employs strict mathematical gates to ignore standalone Ayurvedic terminology (e.g., "Vata Dosha") and standard academic boilerplate, ensuring only deliberate plagiarism is flagged.
+- **Dynamic URL Extraction & Smart Sampling**: Users can paste a direct URL. The backend extracts the pure text and uses "Smart Distributed Sampling" to skip generic headers, author affiliations, and footers, guaranteeing the engine analyzes the true core of the article.
+- **Side-by-Side Visual Proof**: The UI doesn't just provide an arbitrary percentage; it explicitly extracts and displays the exact text snippet from the published journal side-by-side with the user's text, visually proving *why* the text was flagged.
 
 ## Technology Stack
 - **Frontend**: React (Vite), Tailwind CSS v3, Framer Motion, Lucide React.
-- **Backend**: Node.js, Express, Axios.
+- **Backend**: Node.js, Express, Axios, Cheerio.
 - **Extraction & Processing**:
   - `@mozilla/readability` & `jsdom` (URL content extraction)
   - `string-similarity` (Dice's Coefficient algorithm for mathematical text overlap)
 
 ## How It Works
-1. **Input Extraction**: The user submits raw text or a URL (which is immediately parsed into raw text).
-2. **Text Chunking**: The backend breaks the document down into surgical 1-sentence chunks.
-3. **Parallel API Querying**: These chunks are formatted into highly specific search parameters and queried simultaneously across the PubMed API, the DOAJ API, and the local JSON corpus.
-4. **Similarity Scoring**: A mathematical string-similarity algorithm calculates the precise overlap between the user's input and the database abstracts.
-5. **Signal Generation**: Based on strict probability thresholds (e.g., >85% for verbatim copy-pasting), the engine flags the chunks, groups them, removes duplicates, and returns a clean, detailed Plagiarism Report to the UI.
+1. **Input Extraction**: The user submits raw text or a URL.
+2. **Smart Chunking**: The text is broken down into surgical chunks. Sentences under 5 words or 35 characters are discarded to prevent false positives on basic terminology.
+3. **Parallel API Querying**: The chunks are queried concurrently across the 4 database APIs and the local corpus, utilizing strict timeout handling and NCBI API compliance measures to prevent `429 Too Many Requests` bottlenecks.
+4. **Similarity Scoring**: A string-similarity algorithm calculates the precise overlap. Overlap below a strict 50% threshold is discarded to forgive standard academic phrasing.
+5. **Signal Generation**: The engine flags the plagiarized chunks, extracts the exact source snippet for comparison, removes duplicates, and returns a comprehensive Plagiarism Report to the UI.
 
 ## Running Locally
 

@@ -131,12 +131,22 @@ export default function HomePage() {
                     </div>
                   </div>
                   
-                  <div className="bg-ayur-input/30 p-3 rounded-lg mb-3 border border-ayur-gold/20">
-                    <p className="italic text-sm text-ayur-green/80 font-serif border-l-2 border-ayur-gold pl-3">
-                      "{match.matched_text}"
-                    </p>
+                  <div className="bg-ayur-input/30 p-3 rounded-lg mb-3 border border-ayur-gold/20 flex flex-col gap-2">
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-ayur-gold mb-1 block">Your Text:</span>
+                      <p className="italic text-sm text-ayur-green/80 font-serif border-l-2 border-ayur-gold pl-3">
+                        "{match.matched_text}"
+                      </p>
+                    </div>
+                    {match.source_snippet && (
+                      <div className="mt-1 pt-2 border-t border-ayur-forest/10">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-red-500/70 mb-1 block">Found In Source:</span>
+                        <p className="italic text-sm text-red-900/70 font-serif border-l-2 border-red-400 pl-3">
+                          "{match.source_snippet}"
+                        </p>
+                      </div>
+                    )}
                   </div>
-                  
                   <div className="flex items-center justify-between mt-2">
                     <div className="flex items-center gap-1.5 text-xs font-medium text-ayur-green/80">
                       <Info className="w-4 h-4 text-ayur-gold" />
